@@ -1,0 +1,319 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+#app{font-family:'Comic Sans MS','Chalkboard SE',cursive;background:linear-gradient(160deg,#fffde7,#e8f5e9,#e3f2fd);min-height:620px;padding:14px;user-select:none}
+.screen{max-width:800px;margin:0 auto}
+.top-bar{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.92);border-radius:18px;padding:10px 16px;margin-bottom:12px;box-shadow:0 4px 14px rgba(0,0,0,0.09);flex-wrap:wrap;gap:8px}
+.score-pills{display:flex;gap:10px;flex-wrap:wrap}
+.pill{border-radius:20px;padding:6px 14px;font-size:14px;font-weight:700;border:2px solid rgba(255,255,255,0.5)}
+.pill-star{background:#fff3e0;color:#e65100;border-color:#ffcc80}
+.pill-coin{background:#fffde7;color:#f57f17;border-color:#ffe082}
+.pill-badge{background:#f3e5f5;color:#6a1b9a;border-color:#ce93d8;font-size:12px}
+.back-btn{background:#78909c;color:white;border:none;border-radius:20px;padding:7px 18px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:700}
+.back-btn:hover{background:#546e7a}
+.title-box{text-align:center;background:rgba(255,255,255,0.9);border-radius:20px;padding:16px 20px;margin-bottom:16px;box-shadow:0 4px 14px rgba(0,0,0,0.08)}
+.title-emoji{font-size:52px;display:block;margin-bottom:6px}
+.title-main{font-size:clamp(18px,4vw,30px);color:#2c3e50;line-height:1.25;margin-bottom:4px}
+.title-sub{font-size:14px;color:#888}
+.mod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:14px;margin-bottom:18px}
+.mod-card{border:none;border-radius:22px;padding:22px 16px;cursor:pointer;color:white;text-align:center;transition:transform .22s,box-shadow .22s;font-family:inherit}
+.mod-card:hover{transform:translateY(-7px);box-shadow:0 16px 36px rgba(0,0,0,0.22)}
+.mod-card:active{transform:scale(0.95)}
+.mod-card .me{font-size:42px;display:block;margin-bottom:8px}
+.mod-card .mn{font-size:16px;font-weight:700;margin-bottom:4px}
+.mod-card .md{font-size:12px;opacity:.92}
+.stats-box{background:rgba(255,255,255,0.82);border-radius:18px;padding:16px 20px;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,0.07)}
+.stats-box h3{font-size:15px;color:#555;margin-bottom:12px}
+.stats-row{display:flex;justify-content:space-around;flex-wrap:wrap;gap:12px}
+.stat-item{text-align:center}
+.stat-num{font-size:28px;font-weight:700;display:block}
+.stat-lbl{font-size:12px;color:#888;margin-top:2px}
+.badges-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.badge-tag{background:linear-gradient(135deg,#FFD700,#FFA500);color:white;padding:6px 14px;border-radius:18px;font-size:12px;font-weight:700;box-shadow:0 3px 10px rgba(255,165,0,.35)}
+.notif{background:linear-gradient(135deg,#FFD700,#FFA500);color:white;padding:12px 24px;border-radius:28px;font-size:15px;font-weight:700;text-align:center;margin:8px auto;max-width:380px;box-shadow:0 6px 20px rgba(255,165,0,.45);animation:popIn .35s ease}
+.game-box{background:rgba(255,255,255,0.9);border-radius:22px;padding:24px 20px;box-shadow:0 6px 24px rgba(0,0,0,0.1);text-align:center}
+.modul-title{font-size:clamp(18px,3.5vw,26px);font-weight:700;margin-bottom:4px}
+.modul-sub{font-size:13px;color:#888;margin-bottom:16px}
+.grid-26{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-top:4px}
+.grid-sk{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:10px;margin-top:4px}
+.btn-letter{border:3px solid rgba(255,255,255,.75);border-radius:14px;padding:10px 4px 6px;cursor:pointer;font-size:22px;font-weight:700;color:white;transition:transform .15s;position:relative;min-height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:inherit}
+.btn-letter:hover{transform:scale(1.13) rotate(-5deg)}
+.btn-letter:active{transform:scale(0.9)}
+.btn-letter .sub{font-size:9px;opacity:.92;font-weight:600}
+.check-mark{position:absolute;top:-4px;right:-4px;background:#2ECC71;border-radius:50%;width:17px;height:17px;font-size:9px;display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+.btn-sk{border:3px solid rgba(255,255,255,.72);border-radius:16px;padding:14px 6px;cursor:pointer;font-size:21px;font-weight:700;color:white;transition:transform .15s;font-family:inherit;min-height:58px}
+.btn-sk:hover{transform:scale(1.09)}
+.btn-sk:active{transform:scale(0.92)}
+.progress-bar{height:12px;background:rgba(0,0,0,0.09);border-radius:10px;overflow:hidden;margin-top:14px}
+.progress-fill{height:100%;border-radius:10px;transition:width .5s ease}
+.cantum-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:16px 0}
+.cantum-sk{display:inline-flex;align-items:center;justify-content:center;border-radius:14px;padding:12px 22px;font-size:28px;font-weight:700;color:white;min-width:80px;transition:all .3s;font-family:inherit}
+.sk1-btn{cursor:pointer;border:3px solid rgba(255,255,255,.6);background:linear-gradient(135deg,#FF6B6B,#FF8E8E)}
+.sk1-btn:hover{transform:scale(1.08)}
+.sk1-btn.active{background:linear-gradient(135deg,#c0392b,#e74c3c);box-shadow:0 0 0 4px rgba(255,107,107,.4)}
+.sk2-placeholder{background:linear-gradient(135deg,#ddd,#eee);color:#aaa;border:3px dashed #bbb}
+.sk2-filled{background:linear-gradient(135deg,#4ECDC4,#45B7AA);border:3px solid rgba(255,255,255,.7)}
+.cantum-eq{font-size:24px;color:#FFD93D;font-weight:900}
+.result-word{background:linear-gradient(135deg,#eee,#f5f5f5);border-radius:14px;padding:12px 22px;font-size:28px;font-weight:700;color:#aaa;transition:all .3s;font-family:inherit;min-width:100px}
+.result-word.show{background:linear-gradient(135deg,#6BCB77,#4FAE5D);color:white;animation:popIn .4s ease;box-shadow:0 6px 20px rgba(107,203,119,.4)}
+.opts-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.opt-btn{border:3px solid rgba(255,255,255,.5);border-radius:14px;padding:13px 20px;font-size:24px;font-weight:700;cursor:pointer;font-family:inherit;color:white;background:linear-gradient(135deg,#4D96FF,#2D76DF);transition:transform .15s;box-shadow:0 5px 14px rgba(77,150,255,.33)}
+.opt-btn:hover{transform:scale(1.09)}
+.opt-btn:active{transform:scale(0.93)}
+.opt-btn.betul-opt{background:linear-gradient(135deg,#6BCB77,#4FAE5D);box-shadow:0 5px 14px rgba(107,203,119,.4);animation:popIn .3s ease}
+.opt-btn.salah-opt{background:linear-gradient(135deg,#FF6B6B,#FF8E8E);animation:shakeIt .35s ease}
+.word-input{width:100%;padding:14px 18px;font-size:24px;font-family:inherit;border-radius:14px;border:3px solid #ddd;outline:none;text-align:center;color:#2c3e50;transition:border-color .3s,background .3s;margin:12px 0}
+.word-input:focus{border-color:#4D96FF;background:#f0f8ff}
+.word-input.betul-inp{border-color:#6BCB77!important;background:#e8f9eb!important}
+.word-input.salah-inp{border-color:#FF6B6B!important;background:#ffe8e8!important;animation:shakeIt .35s ease}
+.big-btn{border:none;border-radius:28px;padding:13px 30px;cursor:pointer;font-family:inherit;font-size:16px;font-weight:700;transition:transform .15s,box-shadow .15s;color:white;margin:8px 6px}
+.big-btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.big-btn:active{transform:scale(0.95)}
+.speak-btn{width:108px;height:108px;border-radius:50%;border:none;font-size:46px;cursor:pointer;transition:transform .2s;margin:14px auto;display:block}
+.speak-btn:hover{transform:scale(1.12)}
+.speak-btn:active{transform:scale(0.88)}
+.speak-playing{animation:pulseBtn .55s ease-in-out infinite}
+.choices3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px}
+.choice-btn{border:3px solid #ddd;border-radius:16px;padding:18px 8px;font-size:22px;font-weight:700;cursor:pointer;font-family:inherit;color:#333;background:#f5f5f5;transition:all .2s}
+.choice-btn:hover{transform:scale(1.07);background:#e0e0e0}
+.choice-btn.cbetul{background:linear-gradient(135deg,#6BCB77,#4FAE5D);color:white;border-color:#4FAE5D;animation:popIn .3s ease}
+.choice-btn.csalah{background:linear-gradient(135deg,#FF6B6B,#FF8E8E);color:white;border-color:#FF8E8E;animation:shakeIt .35s ease}
+.scramble-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px;padding:12px 14px;background:#FFF9C4;border-radius:14px}
+.scr-l{background:#FFD93D;color:#7B5800;border-radius:10px;padding:6px 12px;font-size:19px;font-weight:700;box-shadow:0 3px 7px rgba(255,217,61,.35)}
+.feedback{margin-top:14px;font-size:16px;font-weight:700;animation:popIn .35s ease}
+.fb-ok{color:#27ae60}
+.fb-no{color:#e74c3c}
+.stars-burst{font-size:44px;display:block;animation:popIn .45s ease;margin-top:8px}
+@keyframes popIn{0%{transform:scale(0.45);opacity:0}70%{transform:scale(1.18)}100%{transform:scale(1);opacity:1}}
+@keyframes shakeIt{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes pulseBtn{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+@keyframes bounceY{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.float{animation:floatY 2.8s ease-in-out infinite}
+.bounce{animation:bounceY 1.6s ease-in-out infinite}
+</style>
+
+<div id="app"><div class="screen" id="sc"></div></div>
+
+<script>
+var state={modul:'home',bintang:0,syiling:0,lencana:[],hurufClicked:new Set(),skClicked:new Set(),cantumIdx:0,cantumSel1:false,cantumResult:null,menulisIdx:0,menulisInput:'',menulisResult:null,dengarIdx:0,dengarResult:null,dengarPlaying:false,notif:null,cantumScore:0,menulisScore:0,dengarScore:0};
+
+function speak(t){if(!window.speechSynthesis)return;window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='ms-MY';u.rate=0.78;u.pitch=1.12;var vs=window.speechSynthesis.getVoices();var mv=vs.find(function(v){return v.lang.startsWith('ms')||v.lang.startsWith('id')});if(mv)u.voice=mv;window.speechSynthesis.speak(u)}
+if(window.speechSynthesis)window.speechSynthesis.onvoiceschanged=function(){};
+
+var HURUF=[
+  {h:'A',b:'a',c:'#FF6B6B'},{h:'B',b:'bi',c:'#4ECDC4'},{h:'C',b:'si',c:'#f39c12'},
+  {h:'D',b:'di',c:'#6BCB77'},{h:'E',b:'e',c:'#4D96FF'},{h:'F',b:'ef',c:'#e91e8c'},
+  {h:'G',b:'ji',c:'#9b59b6'},{h:'H',b:'hesh',c:'#e67e22'},{h:'I',b:'i',c:'#1abc9c'},
+  {h:'J',b:'je',c:'#e74c3c'},{h:'K',b:'keh',c:'#3498db'},{h:'L',b:'el',c:'#2ecc71'},
+  {h:'M',b:'em',c:'#FF6B6B'},{h:'N',b:'en',c:'#4ECDC4'},{h:'O',b:'o',c:'#f39c12'},
+  {h:'P',b:'pi',c:'#6BCB77'},{h:'Q',b:'kiu',c:'#4D96FF'},{h:'R',b:'ar',c:'#e91e8c'},
+  {h:'S',b:'es',c:'#9b59b6'},{h:'T',b:'ti',c:'#e67e22'},{h:'U',b:'u',c:'#1abc9c'},
+  {h:'V',b:'vi',c:'#e74c3c'},{h:'W',b:'dabeliu',c:'#3498db'},{h:'X',b:'eks',c:'#2ecc71'},
+  {h:'Y',b:'wai',c:'#FF6B6B'},{h:'Z',b:'zed',c:'#4D96FF'}
+];
+
+var SUKU_KATA=[
+  {sk:'ba',c:'#e74c3c'},{sk:'bi',c:'#e67e22'},{sk:'bu',c:'#f39c12'},
+  {sk:'ca',c:'#1abc9c'},{sk:'ci',c:'#16a085'},{sk:'cu',c:'#0e7a63'},
+  {sk:'da',c:'#3498db'},{sk:'di',c:'#2980b9'},{sk:'du',c:'#1a6fa0'},
+  {sk:'ga',c:'#2ecc71'},{sk:'gi',c:'#27ae60'},{sk:'gu',c:'#1e8449'},
+  {sk:'ka',c:'#9b59b6'},{sk:'ki',c:'#8e44ad'},{sk:'ku',c:'#7d3c98'},
+  {sk:'la',c:'#e91e8c'},{sk:'li',c:'#c21874'},{sk:'lu',c:'#a01060'},
+  {sk:'ma',c:'#e74c3c'},{sk:'mi',c:'#c0392b'},{sk:'mu',c:'#a93226'},
+  {sk:'na',c:'#1abc9c'},{sk:'ni',c:'#16a085'},{sk:'nu',c:'#0e7a63'},
+  {sk:'pa',c:'#3498db'},{sk:'pi',c:'#2980b9'},{sk:'pu',c:'#1a6fa0'},
+  {sk:'ra',c:'#f39c12'},{sk:'ri',c:'#d68910'},{sk:'ru',c:'#b7770d'},
+  {sk:'sa',c:'#9b59b6'},{sk:'si',c:'#8e44ad'},{sk:'su',c:'#7d3c98'},
+  {sk:'ta',c:'#2ecc71'},{sk:'ti',c:'#27ae60'},{sk:'tu',c:'#1e8449'}
+];
+
+var CANTUM=[
+  {sk1:'bo',sk2:'la',p:'bola',e:'⚽',opts:['la','ma','sa']},
+  {sk1:'bu',sk2:'ku',p:'buku',e:'📚',opts:['tu','ku','lu']},
+  {sk1:'sa',sk2:'tu',p:'satu',e:'1️⃣',opts:['tu','ku','pu']},
+  {sk1:'ma',sk2:'ta',p:'mata',e:'👁️',opts:['ta','ka','la']},
+  {sk1:'ka',sk2:'ki',p:'kaki',e:'🦵',opts:['ki','mi','ti']},
+  {sk1:'ta',sk2:'li',p:'tali',e:'🪢',opts:['li','ki','pi']},
+  {sk1:'su',sk2:'su',p:'susu',e:'🥛',opts:['su','ku','bu']},
+  {sk1:'ba',sk2:'ju',p:'baju',e:'👕',opts:['ju','ku','tu']},
+  {sk1:'pa',sk2:'gi',p:'pagi',e:'🌅',opts:['gi','ki','ni']},
+  {sk1:'na',sk2:'si',p:'nasi',e:'🍚',opts:['si','ki','ti']}
+];
+
+var MENULIS=[
+  {p:'bola',e:'⚽',c:'permainan bulat yang menyeronokkan'},
+  {p:'buku',e:'📚',c:'tempat ilmu pengetahuan'},
+  {p:'susu',e:'🥛',c:'minuman yang berkhasiat'},
+  {p:'roti',e:'🍞',c:'makanan untuk sarapan pagi'},
+  {p:'meja',e:'🪑',c:'perabot untuk belajar dan menulis'},
+  {p:'nasi',e:'🍚',c:'makanan utama rakyat Malaysia'},
+  {p:'ikan',e:'🐟',c:'haiwan yang tinggal di dalam air'},
+  {p:'pokok',e:'🌳',c:'tumbuhan besar yang ada akar'}
+];
+
+var MENULIS_SCRAMBLED=MENULIS.map(function(d){return d.p.split('').sort(function(){return Math.random()-.5})});
+
+var DENGAR=[
+  {a:'ba',pi:['ba','da','pa'],j:'ba'},
+  {a:'ku',pi:['gu','ku','bu'],j:'ku'},
+  {a:'si',pi:['si','ci','mi'],j:'si'},
+  {a:'ma',pi:['na','la','ma'],j:'ma'},
+  {a:'tu',pi:['du','tu','nu'],j:'tu'},
+  {a:'buku',pi:['baju','buku','bola'],j:'buku'},
+  {a:'meja',pi:['meja','neja','leja'],j:'meja'},
+  {a:'kucing',pi:['kubing','kucing','kusing'],j:'kucing'},
+  {a:'pokok',pi:['pokok','bokok','tokok'],j:'pokok'},
+  {a:'susu',pi:['tutu','susu','dudu'],j:'susu'}
+];
+
+function addGanjaran(pts){
+  state.bintang+=pts;
+  state.syiling+=pts*10;
+  var nb=state.bintang;
+  if(nb>=5&&!state.lencana.includes('Bijak Membaca')){state.lencana.push('Bijak Membaca');showNotif('🏅 Lencana "Bijak Membaca" dikecapi!')}
+  else if(nb>=15&&!state.lencana.includes('Rajin Belajar')){state.lencana.push('Rajin Belajar');showNotif('🏆 Lencana "Rajin Belajar" dikecapi!')}
+  else if(nb>=30&&!state.lencana.includes('Juara Bahasa')){state.lencana.push('Juara Bahasa');showNotif('👑 Lencana "Juara Bahasa" dikecapi!')}
+  else showNotif('⭐ Tahniah! +'+pts+' Bintang!');
+}
+
+var notifTimer=null;
+function showNotif(msg){
+  state.notif=msg;
+  render();
+  if(notifTimer)clearTimeout(notifTimer);
+  notifTimer=setTimeout(function(){state.notif=null;render()},2600);
+}
+
+function topBar(){
+  var bk=state.modul!=='home'?'<button class="back-btn" onclick="goHome()">🏠 Menu Utama</button>':'';
+  var bd=state.lencana.map(function(l){return '<span class="pill pill-badge">🏅 '+l+'</span>'}).join('');
+  return '<div class="top-bar"><div class="score-pills"><span class="pill pill-star">⭐ '+state.bintang+' Bintang</span><span class="pill pill-coin">🪙 '+state.syiling+' Syiling</span>'+bd+'</div>'+bk+'</div>'+(state.notif?'<div class="notif">'+state.notif+'</div>':'');
+}
+
+function progressBar(score,total,color){
+  var pct=Math.round((score/total)*100);
+  return '<div class="progress-bar"><div class="progress-fill" style="width:'+pct+'%;background:'+color+'"></div></div>';
+}
+
+function render(){
+  var sc=document.getElementById('sc');
+  if(!sc)return;
+  var html='<div class="screen">';
+  html+=topBar();
+  if(state.modul==='home')html+=renderHome();
+  else if(state.modul==='huruf')html+=renderHuruf();
+  else if(state.modul==='sukukata')html+=renderSukuKata();
+  else if(state.modul==='cantum')html+=renderCantum();
+  else if(state.modul==='menulis')html+=renderMenulis();
+  else if(state.modul==='dengar')html+=renderDengar();
+  html+='</div>';
+  sc.innerHTML=html;
+  afterRender();
+}
+
+function afterRender(){
+  if(state.modul==='menulis'){
+    var inp=document.getElementById('wordinput');
+    if(inp){
+      inp.value=state.menulisInput;
+      inp.addEventListener('input',function(e){state.menulisInput=e.target.value});
+      inp.addEventListener('keydown',function(e){if(e.key==='Enter')semakMenulis()});
+    }
+  }
+}
+
+function renderHome(){
+  var mods=[
+    {id:'huruf',e:'🔤',n:'Kenal Huruf',d:'Belajar huruf A hingga Z',bg:'linear-gradient(135deg,#FF6B6B,#e74c3c)',sh:'rgba(231,76,60,.35)'},
+    {id:'sukukata',e:'🗣️',n:'Suku Kata',d:'Dengar sebutan suku kata',bg:'linear-gradient(135deg,#4ECDC4,#16a085)',sh:'rgba(22,160,133,.35)'},
+    {id:'cantum',e:'🧩',n:'Cantum Suku Kata',d:'Bina perkataan baharu',bg:'linear-gradient(135deg,#f39c12,#d68910)',sh:'rgba(243,156,18,.35)'},
+    {id:'menulis',e:'✏️',n:'Menulis Perkataan',d:'Eja perkataan dengan betul',bg:'linear-gradient(135deg,#6BCB77,#27ae60)',sh:'rgba(39,174,96,.35)'},
+    {id:'dengar',e:'👂',n:'Kemahiran Mendengar',d:'Dengar dan pilih jawapan',bg:'linear-gradient(135deg,#4D96FF,#2980b9)',sh:'rgba(41,128,185,.35)'}
+  ];
+  var cards=mods.map(function(m){return '<button class="mod-card" onclick="goModul(\''+m.id+'\')" style="background:'+m.bg+';box-shadow:0 8px 24px '+m.sh+'"><span class="me">'+m.e+'</span><div class="mn">'+m.n+'</div><div class="md">'+m.d+'</div></button>'}).join('');
+  var badges=state.lencana.length>0?'<div class="badges-row">'+state.lencana.map(function(l){return '<span class="badge-tag">🏅 '+l+'</span>'}).join('')+'</div>':'';
+  return '<div class="title-box"><span class="title-emoji float">📚</span><div class="title-main">Jom Bijak Membaca,<br>Menulis dan Mendengar!</div><div class="title-sub">Pilih aktiviti yang kamu suka! 🌟</div></div><div class="mod-grid">'+cards+'</div><div class="stats-box"><h3>📊 Kemajuan Kamu</h3><div class="stats-row"><div class="stat-item"><span class="stat-num" style="color:#e65100">'+state.bintang+'</span><div class="stat-lbl">⭐ Bintang</div></div><div class="stat-item"><span class="stat-num" style="color:#f57f17">'+state.syiling+'</span><div class="stat-lbl">🪙 Syiling</div></div><div class="stat-item"><span class="stat-num" style="color:#6a1b9a">'+state.lencana.length+'</span><div class="stat-lbl">🏅 Lencana</div></div></div>'+badges+'</div>';
+}
+
+function renderHuruf(){
+  var cards=HURUF.map(function(item){
+    var ck=state.hurufClicked.has(item.h)?'<div class="check-mark">✓</div>':'';
+    return '<button class="btn-letter" onclick="clickHuruf(\''+item.h+'\')" style="background:'+item.c+'">'+ck+item.h+'<span class="sub">'+item.b+'</span></button>';
+  }).join('');
+  return '<div class="game-box"><div class="modul-title" style="color:#e74c3c">🔤 Kenal Huruf</div><div class="modul-sub">Tekan huruf untuk dengar sebutannya dalam Bahasa Melayu!</div><div class="grid-26">'+cards+'</div><div class="modul-sub" style="margin-top:12px">'+state.hurufClicked.size+'/26 huruf dipelajari ✅</div>'+progressBar(state.hurufClicked.size,26,'linear-gradient(90deg,#FF6B6B,#e74c3c)')+'</div>';
+}
+
+function renderSukuKata(){
+  var cards=SUKU_KATA.map(function(item){
+    var ck=state.skClicked.has(item.sk)?'<div class="check-mark">✓</div>':'';
+    return '<button class="btn-sk" onclick="clickSk(\''+item.sk+'\')" style="background:'+item.c+';position:relative">'+ck+item.sk+'</button>';
+  }).join('');
+  return '<div class="game-box"><div class="modul-title" style="color:#16a085">🗣️ Suku Kata Interaktif</div><div class="modul-sub">Tekan suku kata untuk dengar sebutannya! Boleh tekan berulang kali.</div><div class="grid-sk">'+cards+'</div><div class="modul-sub" style="margin-top:12px">'+state.skClicked.size+'/'+SUKU_KATA.length+' suku kata dipelajari ✅</div>'+progressBar(state.skClicked.size,SUKU_KATA.length,'linear-gradient(90deg,#4ECDC4,#16a085)')+'</div>';
+}
+
+function renderCantum(){
+  var s=CANTUM[state.cantumIdx];
+  var sk2Display=state.cantumSel1&&state.cantumResult==='betul'?s.sk2:'?';
+  var sk2Class='cantum-sk '+(state.cantumResult==='betul'?'sk2-filled':'sk2-placeholder');
+  var resultClass='result-word'+(state.cantumResult==='betul'?' show':'');
+  var resultText=state.cantumResult==='betul'?s.p:'___';
+  var opts=state.cantumSel1&&state.cantumResult!=='betul'?'<div class="opts-row">'+s.opts.map(function(o){var cls='opt-btn';if(state.cantumResult==='salah')cls+=' salah-opt';return '<button class="'+cls+'" onclick="pilihOpt(\''+o+'\')">'+o+'</button>'}).join('')+'</div>':'';
+  var inst=!state.cantumSel1?'<div style="color:#888;font-size:14px;margin-top:8px">👆 Tekan suku kata pertama dahulu!</div>':state.cantumResult!=='betul'?'<div style="color:#16a085;font-weight:700;font-size:15px;margin-top:8px">✅ Bagus! Pilih suku kata kedua:</div>':'';
+  var fb=state.cantumResult==='betul'?'<div class="feedback fb-ok"><span class="stars-burst">🎉⭐🎊</span>Tahniah! <b>'+s.p+'</b> adalah betul!</div>':state.cantumResult==='salah'?'<div class="feedback fb-no">💪 Cuba lagi! Kamu pasti boleh!</div>':'';
+  return '<div class="game-box"><div class="modul-title" style="color:#d68910">🧩 Cantum Suku Kata</div><div class="modul-sub">Soalan '+(state.cantumIdx+1)+' daripada '+CANTUM.length+' — Skor: '+state.cantumScore+'/'+CANTUM.length+'</div><div style="font-size:56px;margin-bottom:10px" class="bounce">'+s.e+'</div><div class="cantum-row"><button class="cantum-sk sk1-btn '+(state.cantumSel1?'active':'')+'" onclick="clickSk1()">'+s.sk1+'</button><span class="cantum-eq">+</span><div class="'+sk2Class+'">'+sk2Display+'</div><span class="cantum-eq">=</span><div class="'+resultClass+'">'+resultText+'</div></div>'+inst+opts+fb+progressBar(state.cantumScore,CANTUM.length,'linear-gradient(90deg,#f39c12,#e67e22)')+'</div>';
+}
+
+function renderMenulis(){
+  var s=MENULIS[state.menulisIdx];
+  var scr=MENULIS_SCRAMBLED[state.menulisIdx];
+  var inpClass='word-input'+(state.menulisResult==='betul'?' betul-inp':state.menulisResult==='salah'?' salah-inp':'');
+  var scrLetters=scr.map(function(l){return '<span class="scr-l">'+l+'</span>'}).join('');
+  var fb=state.menulisResult==='betul'?'<div class="feedback fb-ok"><span class="stars-burst">🎉⭐🌟</span>Tahniah! Ejaan betul! Teruskan!</div>':state.menulisResult==='salah'?'<div class="feedback fb-no">❌ Cuba lagi! Kamu pasti boleh buat! 💪</div>':'';
+  return '<div class="game-box"><div class="modul-title" style="color:#27ae60">✏️ Menulis Perkataan</div><div class="modul-sub">Soalan '+(state.menulisIdx+1)+' daripada '+MENULIS.length+' — Skor: '+state.menulisScore+'/'+MENULIS.length+'</div><div style="font-size:72px;margin-bottom:8px" class="bounce">'+s.e+'</div><div style="color:#27ae60;font-weight:700;font-size:15px;margin-bottom:14px">💡 Petua: '+s.c+'</div><button class="big-btn" style="background:linear-gradient(135deg,#4D96FF,#2980b9)" onclick="dengarMenulis()">🔊 Dengar Perkataan</button><input id="wordinput" class="'+inpClass+'" type="text" placeholder="Taip perkataan di sini..." autocomplete="off" /><div class="scramble-row">'+scrLetters+'</div><button class="big-btn" style="background:linear-gradient(135deg,#6BCB77,#27ae60);margin-top:10px;width:100%" onclick="semakMenulis()">✅ Semak Jawapan</button>'+fb+progressBar(state.menulisScore,MENULIS.length,'linear-gradient(90deg,#6BCB77,#27ae60)')+'</div>';
+}
+
+function renderDengar(){
+  var s=DENGAR[state.dengarIdx];
+  var spkBg=state.dengarPlaying?'linear-gradient(135deg,#e74c3c,#c0392b)':'linear-gradient(135deg,#4D96FF,#2980b9)';
+  var spkClass='speak-btn'+(state.dengarPlaying?' speak-playing':'');
+  var btnIcon=state.dengarPlaying?'🔊':'▶️';
+  var btns=s.pi.map(function(p){
+    var cls='choice-btn';
+    if(state.dengarResult&&p===s.j)cls+=' cbetul';
+    else if(state.dengarResult==='salah'&&p===state.dengarSelected)cls+=' csalah';
+    return '<button class="'+cls+'" onclick="pilihDengar(\''+p+'\')">'+p+'</button>';
+  }).join('');
+  var fb=state.dengarResult==='betul'?'<div class="feedback fb-ok"><span class="stars-burst">🎉⭐🎊</span>Tahniah! Kamu dengar dengan baik!</div>':state.dengarResult==='salah'?'<div class="feedback fb-no">❌ Cuba lagi! Dengar sekali lagi dengan teliti! 🎧</div>':'';
+  return '<div class="game-box"><div class="modul-title" style="color:#2980b9">👂 Kemahiran Mendengar</div><div class="modul-sub">Soalan '+(state.dengarIdx+1)+' daripada '+DENGAR.length+' — Skor: '+state.dengarScore+'/'+DENGAR.length+'</div><button class="'+spkClass+'" style="background:'+spkBg+';box-shadow:0 0 0 '+(state.dengarPlaying?'16px rgba(77,150,255,0.3)':'0px transparent')+'" onclick="mainkanDengar()">'+btnIcon+'</button><div style="color:#4D96FF;font-weight:700;font-size:16px;margin-bottom:18px">'+(state.dengarPlaying?'Mendengar...':'👆 Tekan untuk dengar, kemudian pilih jawapan')+'</div><div class="choices3">'+btns+'</div>'+fb+progressBar(state.dengarScore,DENGAR.length,'linear-gradient(90deg,#4D96FF,#2980b9)')+'</div>';
+}
+
+function goHome(){state.modul='home';state.cantumResult=null;state.cantumSel1=false;state.menulisResult=null;state.menulisInput='';state.dengarResult=null;state.dengarPlaying=false;render()}
+function goModul(id){state.modul=id;if(id==='dengar'){setTimeout(function(){mainkanDengar()},600)}render()}
+function clickHuruf(h){var item=HURUF.find(function(x){return x.h===h});speak(item.b);var wasNew=!state.hurufClicked.has(h);state.hurufClicked.add(h);if(wasNew&&state.hurufClicked.size%5===0)addGanjaran(1);render()}
+function clickSk(sk){speak(sk);var wasNew=!state.skClicked.has(sk);state.skClicked.add(sk);if(wasNew&&state.skClicked.size%6===0)addGanjaran(1);render()}
+function clickSk1(){var s=CANTUM[state.cantumIdx];speak(s.sk1);state.cantumSel1=true;state.cantumResult=null;render()}
+function pilihOpt(opt){var s=CANTUM[state.cantumIdx];speak(opt);if(opt===s.sk2){state.cantumResult='betul';state.cantumScore++;addGanjaran(1);speak('Tahniah! '+s.p);setTimeout(function(){state.cantumIdx=(state.cantumIdx+1)%CANTUM.length;state.cantumSel1=false;state.cantumResult=null;render()},2700)}else{state.cantumResult='salah';speak('Cuba lagi');setTimeout(function(){state.cantumResult=null;render()},1600)}render()}
+function dengarMenulis(){var s=MENULIS[state.menulisIdx];speak(s.p)}
+function semakMenulis(){var s=MENULIS[state.menulisIdx];var inp=document.getElementById('wordinput');var val=inp?inp.value.trim().toLowerCase():state.menulisInput.trim().toLowerCase();if(val===s.p){state.menulisResult='betul';state.menulisScore++;addGanjaran(1);speak('Betul! '+s.p);setTimeout(function(){state.menulisIdx=(state.menulisIdx+1)%MENULIS.length;state.menulisInput='';state.menulisResult=null;render()},2700)}else{state.menulisResult='salah';speak('Cuba lagi');setTimeout(function(){state.menulisResult=null;render()},1700)}render()}
+
+var dengarTimer=null;
+function mainkanDengar(){
+  var s=DENGAR[state.dengarIdx];
+  state.dengarPlaying=true;render();
+  speak(s.a);
+  if(dengarTimer)clearTimeout(dengarTimer);
+  dengarTimer=setTimeout(function(){state.dengarPlaying=false;render()},1800);
+}
+function pilihDengar(p){
+  if(state.dengarResult)return;
+  state.dengarSelected=p;
+  var s=DENGAR[state.dengarIdx];
+  speak(p);
+  if(p===s.j){state.dengarResult='betul';state.dengarScore++;addGanjaran(1);speak('Tahniah! Jawapan betul!');setTimeout(function(){state.dengarIdx=(state.dengarIdx+1)%DENGAR.length;state.dengarResult=null;state.dengarSelected=null;render();setTimeout(function(){mainkanDengar()},400)},2600)}
+  else{state.dengarResult='salah';speak('Cuba lagi');setTimeout(function(){state.dengarResult=null;state.dengarSelected=null;render()},1600)}
+  render();
+}
+
+render();
+</script>
